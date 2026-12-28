@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Articlyst | Coming soon</title>
+<meta name="description" content="Articlyst turns one long-form article into platform-ready content for 11 social and publishing platforms. Coming soon. Join the early access list.">
+<meta name="theme-color" content="#3F3C64">
+
+<!-- Social sharing. Replace https://articlyst.com with your real domain once it is live. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Articlyst">
+<meta property="og:title" content="Articlyst | Coming soon">
+<meta property="og:description" content="Unlock content potential. Save time. Amplify everywhere with Articlyst.">
+<meta property="og:url" content="https://articlyst.com/">
+<meta property="og:image" content="https://articlyst.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://articlyst.com/assets/og-image.png">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/articlyst-mark-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --violet:#3F3C64;   /* Strategic Violet, primary */
+    --teal:#4CB0A9;     /* Dynamic Teal, secondary */
+    --mist:#F2F4F8;     /* Productivity Mist, background */
+    --gray:#D9DCE3;     /* Clarity Gray, background */
+    --gold:#FFD166;     /* Empowerment Gold, accent */
+    --ink:#2A2843;
+    --muted:#5A5878;
+  }
+  *{box-sizing:border-box}
+  html{height:100%}
+  body{
+    margin:0;font-family:Lato,system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);background:var(--mist);
+    display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;position:relative;
+  }
+  /* Shift pattern (brand kit, light version on Mist). Drawn by the script at the end of the page. */
+  .shift{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+  main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:56px 24px 40px}
+  .wrap{width:100%;max-width:720px;text-align:center}
+  .logo{width:min(340px,78vw);height:auto;display:block;margin:0 auto 56px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;
+    font-size:13px;font-weight:900;letter-spacing:.24em;text-transform:uppercase;color:var(--violet);
+    background:#fff;border:1px solid var(--gray);border-radius:999px;padding:8px 16px 8px 14px;
+  }
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(76,176,169,.2)}
+  h1{text-wrap:balance;margin:0 -40px 20px;font-size:clamp(32px,5.4vw,54px);line-height:1.1;font-weight:900;color:var(--violet);letter-spacing:-.01em}
+  h1 .hl{background:linear-gradient(transparent 62%,var(--gold) 62%,var(--gold) 92%,transparent 92%) no-repeat 0 0/100% 100%;padding:0 .08em;animation:mark .7s .5s cubic-bezier(.2,.7,.2,1) backwards}
+  @keyframes mark{from{background-size:0 100%}}
+  .lede{margin:0 auto 36px;max-width:580px;font-size:clamp(17px,2.1vw,19px);line-height:1.6;color:var(--muted)}
+
+  form{display:flex;gap:10px;max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--gray);border-radius:14px;padding:8px;box-shadow:0 10px 30px rgba(63,60,100,.08)}
+  input[type=email]{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);padding:12px 14px;
+  }
+  input[type=email]::placeholder{color:#8A88A3}
+  form:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px rgba(76,176,169,.18),0 10px 30px rgba(63,60,100,.08)}
+  button{
+    border:0;border-radius:10px;background:var(--violet);color:#fff;font:inherit;font-weight:700;font-size:16px;
+    padding:12px 22px;cursor:pointer;white-space:nowrap;transition:background .15s,transform .15s;
+  }
+  button:hover{background:#2F2D4E}
+  button:active{transform:translateY(1px)}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  button[disabled]{opacity:.7;cursor:wait}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .note{margin:14px 0 0;font-size:14px;color:var(--muted)}
+  .msg{margin:16px auto 0;max-width:520px;font-size:16px;font-weight:700;min-height:1.4em}
+  .msg:empty{display:none}
+  .msg.ok{color:var(--violet)}
+  .msg.err{color:#A12B2B}
+  .thanks{display:none;max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--gray);border-left:6px solid var(--teal);border-radius:14px;padding:22px 24px;text-align:left}
+  .thanks strong{display:block;font-size:19px;color:var(--violet);margin-bottom:4px}
+  .thanks span{color:var(--muted);line-height:1.5}
+
+  .platforms{margin:44px auto 0;max-width:640px}
+  .platforms p{margin:0 0 12px;font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .platforms ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .platforms li{font-size:14px;font-weight:700;color:var(--violet);background:rgba(255,255,255,.7);border:1px solid var(--gray);border-radius:999px;padding:6px 12px}
+
+  footer{position:relative;z-index:1;text-align:center;padding:20px 24px 30px;font-size:14px;color:var(--muted)}
+  .motion{
+    display:inline-block;margin-left:10px;padding:4px 10px;border:1px solid var(--gray);border-radius:999px;
+    background:#fff;color:var(--violet);font-size:13px;
+  }
+  .motion:hover{background:var(--gray)}
+  .motion[hidden]{display:none}
+  .bar{position:relative;z-index:1;height:8px;background:linear-gradient(90deg,var(--violet) 0 60%,var(--teal) 60% 92%,var(--gold) 92%)}
+
+  @media (max-width:560px){
+    main{padding-top:112px}
+    h1{margin:0 0 20px}
+    .logo{margin-bottom:40px}
+    form{flex-direction:column;padding:10px}
+    form button{width:100%;padding:14px}
+  }
+  @media (prefers-reduced-motion:reduce){button{transition:none} h1 .hl{animation:none}}
+</style>
+</head>
+<body>
+  <canvas class="shift" id="shift" aria-hidden="true"></canvas>
+
+  <main>
+    <div class="wrap">
+      <img class="logo" src="assets/articlyst-logo.png" width="1400" height="302" alt="Articlyst">
+
+      <p class="eyebrow"><i></i>Coming soon</p>
+      <h1>Unlock content potential. Save time. <span class="hl">Amplify everywhere.</span></h1>
+      <p class="lede">Articlyst turns one long-form article into platform-ready content for every channel you publish on. Write once, then spend your time on ideas instead of reformatting.</p>
+
+      <!--
+        FORMSPREE: signups go to the form ID in the action below. To change it, use the ID from your Formspree form
+        (formspree.io > your form > Integration, it looks like https://formspree.io/f/abcdwxyz).
+      -->
+      <form id="signup" action="https://formspree.io/f/xjyrlggj" method="POST" novalidate>
+        <label for="email" class="hp">Email address</label>
+        <input id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required aria-describedby="signup-note">
+        <input type="hidden" name="_subject" value="New Articlyst early access signup">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Get early access</button>
+      </form>
+      <div class="thanks" id="thanks" role="status">
+        <strong>You're on the list.</strong>
+        <span>We'll email you when Articlyst opens for early access.</span>
+      </div>
+      <p class="msg" id="msg" role="alert" aria-live="polite"></p>
+      <p class="note" id="signup-note">One email when we launch. No spam, unsubscribe anytime.</p>
+
+      <div class="platforms">
+        <p>Built for</p>
+        <ul>
+          <li>LinkedIn</li><li>Instagram</li><li>Pinterest</li><li>X</li><li>YouTube</li><li>TikTok</li>
+          <li>Reddit</li><li>Quora</li><li>Medium</li><li>Behance</li><li>Dribbble</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>&copy; <span id="yr">2026</span> Articlyst. All rights reserved. <button type="button" class="motion" id="motion" hidden>Pause motion</button></footer>
+  <div class="bar" aria-hidden="true"></div>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  (function(){
+    var form = document.getElementById('signup');
+    var email = document.getElementById('email');
+    var msg = document.getElementById('msg');
+    var thanks = document.getElementById('thanks');
+    var note = document.getElementById('signup-note');
+    var btn = form.querySelector('button');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      msg.textContent = ''; msg.className = 'msg';
+      if (!email.value || !email.checkValidity()) {
+        msg.textContent = 'Please enter a valid email address.'; msg.classList.add('err');
+        email.focus(); return;
+      }
+      if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
+        msg.textContent = 'Signup is not connected yet: add your Formspree form ID.'; msg.classList.add('err');
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Joining...';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function(r){
+          if (r.ok) {
+            form.style.display = 'none'; note.style.display = 'none'; thanks.style.display = 'block';
+          } else {
+            return r.json().then(function(d){
+              throw new Error(d && d.errors ? d.errors.map(function(x){return x.message;}).join(', ') : 'Something went wrong.');
+            });
+          }
+        })
+        .catch(function(err){
+          msg.textContent = (err && err.message ? err.message : 'Something went wrong.') + ' Please try again.';
+          msg.classList.add('err');
+        })
+        .finally(function(){ btn.disabled = false; btn.textContent = 'Get early access'; });
+    });
+  })();
+
+  /* Shift pattern. Brand kit rules: every stroke points away from one origin, turns in
+     9 degree steps only, one in eleven is lit (gold arrow or teal line), and the origin
+     stays empty for the headline. */
+  (function(){
+    var canvas = document.getElementById('shift');
+    var ctx = canvas.getContext('2d');
+    var wrap = document.querySelector('.wrap');
+    var h1 = document.querySelector('h1');
+    var footer = document.querySelector('footer');
+    var toggle = document.getElementById('motion');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!ctx) return;
+
+    var LINE = '#D9DCE3', TEAL = '#4CB0A9', GOLD = '#FFD166';
+    var STEP = Math.PI / 20;                 // 9 degrees
+    var REVEAL = 1000;                       // px per second, opening sweep
+    var SPEED = 240, GAP = 1900;             // px per second, px between waves
+    var glyphs = [], W = 0, H = 0, scale = 1;
+    var clock = 0, last = 0, raf = 0, paused = false;
+
+    // Stable pseudo-random value per grid cell, so resizing never reshuffles the pattern
+    function rand(a, b, c){
+      var n = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
+      return n - Math.floor(n);
+    }
+    function clamp(n){ return n < 0 ? 0 : n > 1 ? 1 : n; }
+    function easeOut(n){ return 1 - Math.pow(1 - n, 3); }
+
+    function layout(){
+      var base = document.body.getBoundingClientRect();
+      W = document.body.clientWidth; H = document.body.offsetHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = ctx.lineJoin = 'round';
+      scale = W < 600 ? 0.62 : 0.85;
+
+      function box(el, pad){
+        var r = el.getBoundingClientRect();
+        return { l: r.left - base.left - pad, r: r.right - base.left + pad, t: r.top - base.top - pad, b: r.bottom - base.top + pad };
+      }
+      var pad = W < 600 ? 4 : 14;
+      var f = box(footer, 0);
+      var quiet = [box(wrap, pad), box(h1, pad), { l: W / 2 - 230, r: W / 2 + 230, t: f.t, b: f.b }];
+      var head = box(h1, 0), ox = (head.l + head.r) / 2, oy = (head.t + head.b) / 2;
+      var dx = 83 * scale, dy = 72 * scale;
+
+      glyphs = [];
+      for (var row = Math.floor(-oy / dy) - 1; row <= (H - oy) / dy + 1; row++) {
+        for (var col = Math.floor(-ox / dx) - 1; col <= (W - ox) / dx + 1; col++) {
+          var x = (col + (row & 1 ? 0.5 : 0)) * dx + (rand(col, row, 1) - 0.5) * 11 * scale;
+          var y = row * dy + (rand(col, row, 2) - 0.5) * 11 * scale;
+          var d = Math.sqrt(x * x + y * y);
+          var len = Math.min(32, 13.2 + 0.0225 * d / scale);   // strokes lengthen as they travel
+          var reach = (len + 8) * scale, px = ox + x, py = oy + y;
+          var hidden = quiet.some(function(q){
+            return px + reach > q.l && px - reach < q.r && py + reach > q.t && py - reach < q.b;
+          });
+          if (hidden) continue;
+          glyphs.push({ x: px, y: py, d: d, len: len, a: Math.round(Math.atan2(y, x) / STEP) * STEP, lit: '', order: rand(col, row, 3) });
+        }
+      }
+
+      // Light up one in eleven, spread out, alternating gold and teal
+      var onPage = glyphs.filter(function(g){ return g.x > 24 && g.x < W - 24 && g.y > 24 && g.y < H - 24; });
+      var want = Math.round(onPage.length / 11), chosen = [];
+      onPage.sort(function(a, b){ return a.order - b.order; }).forEach(function(g){
+        if (chosen.length >= want) return;
+        var close = chosen.some(function(c){ return Math.abs(c.x - g.x) + Math.abs(c.y - g.y) < 190 * scale; });
+        if (close) return;
+        g.lit = chosen.length % 2 ? TEAL : GOLD;
+        chosen.push(g);
+      });
+      draw();
+    }
+
+    function stroke(x1, x2, y, color){
+      ctx.strokeStyle = color;
+      ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+    }
+
+    function draw(){
+      var done = still.matches;
+      ctx.clearRect(0, 0, W, H);
+      glyphs.forEach(function(g){
+        var show = done ? 1 : easeOut(clamp((clock * REVEAL - g.d) / 420));
+        if (!show) return;
+        var p = done ? -1 : (clock - 2.2) * SPEED - g.d;       // distance behind the wave front
+        if (p > 0) p %= GAP;
+        var swell = p > 0 && p < 380 ? Math.pow(Math.sin(Math.PI * p / 380), 2) : 0;
+        var len = g.len * show + 4 * swell;
+        var side = Math.max(0, 0.722 * len - 6.1);
+
+        ctx.save();
+        ctx.translate(g.x, g.y);
+        ctx.rotate(g.a);
+        ctx.scale(scale, scale);
+        ctx.translate(-26 * (1 - show) + 9 * swell, 0);
+        ctx.globalAlpha = show;
+        ctx.lineWidth = 6.5;
+        stroke(-side, side + 12, -14, LINE);
+        stroke(-side - 12, side, 14, LINE);
+
+        if (g.lit === GOLD) {
+          // The send: the arrow leaves along its line, then the next one draws in
+          var q = p > 0 && p < 620 ? p / 620 : 0, go = 0, grow = 1, alpha = 1;
+          if (q > 0 && q < 0.5) { go = Math.pow(q * 2, 2) * 60; alpha = 1 - Math.pow(q * 2, 3); }
+          else if (q >= 0.5) { grow = easeOut((q - 0.5) * 2); alpha = clamp((q - 0.5) * 6); }
+          ctx.globalAlpha = show * alpha;
+          ctx.translate(go - 9 * swell, 0);
+          var tip = -g.len + 2 * g.len * grow * show;
+          stroke(-g.len, tip, 0, GOLD);
+          ctx.fillStyle = GOLD; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(tip + 18, 0); ctx.lineTo(tip + 2, -9); ctx.lineTo(tip + 2, 9); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        } else {
+          stroke(-len, len, 0, g.lit || LINE);
+        }
+        ctx.restore();
+      });
+    }
+
+    function frame(now){
+      clock += Math.min((now - last) / 1000, 0.05); last = now;
+      draw();
+      raf = requestAnimationFrame(frame);
+    }
+    function sync(){
+      cancelAnimationFrame(raf);
+      toggle.hidden = still.matches;
+      toggle.textContent = paused ? 'Play motion' : 'Pause motion';
+      if (still.matches || paused) { draw(); return; }
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+
+    toggle.addEventListener('click', function(){ paused = !paused; sync(); });
+    if (still.addEventListener) still.addEventListener('change', sync);
+    sync();
+    layout();
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(layout);
+      ro.observe(document.body); ro.observe(wrap);
+    } else {
+      window.addEventListener('resize', layout);
+    }
+  })();
+</script>
+</body>
+</html>
